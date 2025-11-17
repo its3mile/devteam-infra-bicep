@@ -39,5 +39,34 @@ resource contributorRoleAssignment 'Microsoft.Authorization/roleAssignments@2022
   }
 }
 
+resource virtualMachineAdministratorLoginRoleDefinition 'Microsoft.Authorization/roleDefinitions@2022-04-01' existing = {
+  scope: resourceGroup()
+  name: '1c0163c0-47e6-4577-8991-ea5c82e286e4'
+}
+
+resource virtualMachineAdministratorLoginRoleAssignment 'Microsoft.Authorization/roleAssignments@2022-04-01' = {
+  name: guid(resourceGroup().id, virtualMachineAdministratorLoginRoleDefinition.id, entraSecurityGroupName)
+  scope: resourceGroup()
+  properties: {
+    roleDefinitionId: virtualMachineAdministratorLoginRoleDefinition.id
+    principalId: entraSecurityGroup.id
+    principalType: 'Group'
+  }
+}
+resource virtualMachineUserLoginRoleDefinition 'Microsoft.Authorization/roleDefinitions@2022-04-01' existing = {
+  scope: resourceGroup()
+  name: 'fb879df8-f326-4884-b1cf-06f3ad86be52'
+}
+
+resource virtualMachineUserLoginRoleAssignment 'Microsoft.Authorization/roleAssignments@2022-04-01' = {
+  name: guid(resourceGroup().id, virtualMachineUserLoginRoleDefinition.id, entraSecurityGroupName)
+  scope: resourceGroup()
+  properties: {
+    roleDefinitionId: virtualMachineUserLoginRoleDefinition.id
+    principalId: entraSecurityGroup.id
+    principalType: 'Group'
+  }
+}
+
 @description('The Entra ID security group ID to add users (developers) to.')
 output id resourceOutput<'Microsoft.Graph/groups@v1.0'>.id = entraSecurityGroup.id

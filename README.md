@@ -65,9 +65,9 @@ This will block until the deployment completes. Progress can be tracked by visit
 - Identity.bicep occasionally fails to deploy. 
     - This is a result of a race condition of creating the Microsoft Graph Security/EntraID group, then immediately assigning permissions to it. 
     - This is a known issue, that doesn't appear to have a simple solution. Simply delete the resource group and try again with your fingers crossed.
-- AADSSHLoginForLinux doesn't always appear functional, preventing developers from access the VMs using their Entra ID accounts.
 - Private networking with container instances is still under active development.
     - This means that the ACR task used to build the az-agent linux image is built on a Microsoft hosted agent, and pushed to the private ACR. 
     - The ACR has a firewall rule to allow the IP address of the Microsoft ACR task agent network access. 
     - These IPs are not static and are may be rotated at any time, though Microsoft published these at https://www.microsoft.com/en-us/download/details.aspx?id=56519. 
     - If the build script fails to push to the deployed ACR, then it is more than likely to be the case the this IP address has changed, and needs updating in `modules/ops/build-agent-image.sh`
+    
