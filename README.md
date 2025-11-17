@@ -1,0 +1,4 @@
+Microsoft does not provide an up to date agent image for self-hosted agents. 
+The Ops module uses a deployment script to build the agent image and push it to the container registry. This utilises container registry tasks, which must run on a configured agent (catch 22), and so microsoft hosted agents are used for this build.
+Container registry tasks are not currently considered trusted Azure services, and so public network access to the container registry is temporarily allowed during the agent image build.
+Agent containers instances will likely present a failure on first start, as the agent pool must to be registered manually in Azure DevOps. The name of the agent pool is determined at compile time of the deployment, so it outputted as `agentPoolName`. After adding the agent pool to Azure DevOps, and the container group being restarted (via Azure Portal), the agents will register themselves, and will be usable. 

@@ -1,0 +1,2 @@
+# Exclude all .bicepparam files, which are likely to contain sensitive data
+*.bicepparam
